@@ -1,4 +1,4 @@
-import { Component, inject, signal, Input, computed } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -24,7 +24,7 @@ export class HomeComponent {
 
     constructor() {
         this.page.title.set('Home');
-        this.page.sub.set('');
+        this.page.sub.set('Usuários cadastrados');
         this.layout.showSearchBar(true);
     }
 

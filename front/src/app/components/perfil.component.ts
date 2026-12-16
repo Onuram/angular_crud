@@ -5,7 +5,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map, switchMap } from 'rxjs';
 import { PerfilService } from '../services/perfil.service';
 import { PageService } from '../services/page.service';
-import { ClienteModel } from '../models/cliente.model'
 import { LayoutComponent } from './layout.component';
 import { ValidationService } from '../services/validation.service';
 
@@ -25,11 +24,11 @@ export class PerfilComponent {
   private validator = inject(ValidationService)
 
   public btnBack = '/..'
+  public isDisabled = false;
   public erro = signal('');
 
   private id = signal(0);
-  user = signal<ClienteModel | null>(null);
-
+  private myAccount = signal(true);
   public data = toSignal(this.route.paramMap.pipe(
     map(params => Number(params.get('id'))),
     switchMap(id => this.perfilService.getData(id)),
@@ -58,11 +57,14 @@ export class PerfilComponent {
 
   constructor() {
     this.page.title.set('Perfil');
+    this.page.sub.set('');
     this.layout.showSearchBar(false);
 
     effect(() => {
       const c = this.data();
       if (c) {
+        if (c.id != this.page.getUser()?.id)
+          this.myAccount.set(false);
         this.id.set(Number(c.id));
         this.form.setValue({
           formEmail: String(c.email),
@@ -71,6 +73,13 @@ export class PerfilComponent {
           formNome: String(c.nome)
         })
         this.form.controls.formEmail.disable();
+        if (this.myAccount() || this.page.getUser()?.is_admin == 1) {
+          this.form.controls.formNome.enable();
+          this.form.controls.formTelefone.enable();
+        } else {
+          this.form.controls.formNome.disable();
+          this.form.controls.formTelefone.disable();
+        }
       }
     });
   };
@@ -104,9 +113,13 @@ export class PerfilComponent {
   deletar() {
     this.perfilService.deletar(this.id()).subscribe((resposta) => {
       if (Boolean(resposta.success)) {
-        this.page.logout();
         this.erro.set('Dados deletados com sucessos');
-        this.router.navigate(['']);
+        if (this.myAccount()){
+          this.page.logout();
+          this.router.navigate(['']);
+        }
+        else
+          this.router.navigate(['/..'])
       } else
         this.erro.set('Falha ao deletar dados');
     });

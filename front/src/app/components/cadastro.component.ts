@@ -2,8 +2,6 @@ import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, FormGroup, Validators } from '@angular/forms';
 import { RouterLink, Router, ActivatedRoute } from '@angular/router';
 import { CadastroService } from '../services/cadastro.service';
-import { PageService } from '../services/page.service';
-import { HttpUrlEncodingCodec } from '@angular/common/http';
 import { ValidationService } from '../services/validation.service';
 
 @Component({
@@ -15,13 +13,12 @@ import { ValidationService } from '../services/validation.service';
 
 export class CadastroComponent {
     private cadastroService = inject(CadastroService);
-    private page = inject(PageService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
     private validator = inject(ValidationService)
     public btnCadastro = '/cadastro';
     public btnVoltar = '';
-    codec = new HttpUrlEncodingCodec;
+    public erro = signal('');
 
     public form = new FormGroup({
         formEmail: new FormControl('', [
@@ -48,7 +45,6 @@ export class CadastroComponent {
             this.validator.matchValidator('formPassword')
         ]),
     })
-    erro = signal('');
 
     cadastrar() {
         this.erro.set('');

@@ -1,12 +1,9 @@
-<!-- ==========================================
-         START: Authentication Container & Login Card
-========================================== -->
 <div class="login-wrapper full-width">
     <!-- Glowing background shapes for modern visual appearance -->
     <div class="login-bg-shape login-bg-shape-1"></div>
     <div class="login-bg-shape login-bg-shape-2"></div>
 
-    <!-- Main centered login card -->
+    <!-- Main centered card -->
     <div class="cadastro-card full-width mx-5 px-5">
 
         <a [routerLink]="[btnVoltar]" class="login-brand-fixed cursor-point">
@@ -20,7 +17,7 @@
 
         <p class="login-subtitle testString text-danger">{{erro()}}</p>
 
-        <!-- Login Form -->
+        <!-- Cadastro Form -->
         <form [formGroup]="form" class="needs-validation" novalidate>
 
             <!-- Name Input Group -->
@@ -62,6 +59,7 @@
                 </div>
             </div>
 
+            <!-- Password Confirmation Input Group -->
             <div class="login-form-group">
                 <label for="confirmPassword" class="login-form-label">Confirmar Senha</label>
                 <div class="login-input-group">
@@ -83,4 +81,3 @@
 
     </div>
 </div>
-<!-- END: Authentication Container -->

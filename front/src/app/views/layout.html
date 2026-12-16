@@ -25,22 +25,35 @@
             </a>
           </li>
 
-          <li class="sidebar-menu-item">
+          <!-- <li class="sidebar-menu-item">
+            <a class="sidebar-menu-link" [routerLink]="[btnPerfil]" routerLinkActive="active" ariaCurrentWhenActive="page">
+
+              <i class="bi bi-grid-fill"></i>
+              <span>Outro</span>
+            </a>
+          </li> -->
+
+          <li class="sidebar-menu-item" [class.hidden]="!rla.isActive">
             <a class="sidebar-menu-link disabled" [routerLink]="[btnCliente]" routerLinkActive="active"
-              #rla="routerLinkActive" [class.hidden]="!rla.isActive" ariaCurrentWhenActive="page">
+              #rla="routerLinkActive" ariaCurrentWhenActive="page">
 
               <i class="bi bi-person-fill"></i>
               <span>Perfil</span>
             </a>
           </li>
+
         </ul>
       </div>
     </div>
 
-
     <!-- Sidebar Profile Card (Dynamic Footer) -->
     <div class="sidebar-profile">
-      <i class="bi bi-person-fill"></i>
+      @if(page.getUser()?.is_admin == 1){
+      <i class="fa-solid fa-crown"></i>
+      }
+      @else{
+      <i class="bi bi-person-fill "></i>
+      }
       <div class="sidebar-profile-info">
 
         <div class="sidebar-profile-name">{{userNome()}}</div>
@@ -96,7 +109,12 @@
         <div class="dropdown ms-2">
           <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="profile-dropdown">
+            @if(page.getUser()?.is_admin == 1){
+            <i class="fa-solid fa-crown"></i>
+            }
+            @else{
             <i class="bi bi-person-fill "></i>
+            }
             <span class="navbar-profile-name d-none d-md-inline">{{userNome()}}</span>
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
           </button>

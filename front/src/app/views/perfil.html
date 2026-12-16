@@ -1,7 +1,4 @@
 @if (data(); as data) {
-<!-- ==========================================
-         START: Authentication Container & Login Card
-========================================== -->
 <div class="full-width pb-5 d-flex align-content-center">
 
     <!-- Main centered profile card -->
@@ -13,7 +10,7 @@
             </a>
 
             <!-- Delete Btn -->
-            @if(data.id == page.getUser()?.id){
+            @if(data.id == page.getUser()?.id || page.getUser()?.is_admin == 1){
             <a (click)="deletar()" class="btn-delete text-decoration-none cursor-point text-danger btn-trash">
                 <i class="bi bi-trash-fill"></i>
             </a>}
@@ -48,8 +45,8 @@
                 <label class="login-form-label">Telefone</label>
                 <div class="login-input-group">
                     <i class="bi bi-telephone input-icon"></i>
-                    <input formControlName="formTelefone" class="login-input cadastro" placeholder="(99)99999-9999" type="tel"
-                        inputmode="numeric" maxlength="14" (input)="mascaraTelefone($event)" required>
+                    <input formControlName="formTelefone" class="login-input cadastro" placeholder="(99)99999-9999"
+                        type="tel" inputmode="numeric" maxlength="14" (input)="mascaraTelefone($event)" required>
                 </div>
             </div>
 
@@ -59,22 +56,22 @@
                 <label for="password" class="login-form-label">Senha</label>
                 <div class="login-input-group">
                     <i class="bi bi-shield-lock input-icon"></i>
-                    <input formControlName="formPassword" type="password" class="login-input login-input-password cadastro"
-                        placeholder="••••••••" required>
+                    <input formControlName="formPassword" type="password"
+                        class="login-input login-input-password cadastro" placeholder="••••••••" required>
                 </div>
             </div>}
 
             <div class="login-options"></div>
 
-            <!-- Submit Button -->
+
+            @if (data.id == page.getUser()?.id ||  page.getUser()?.is_admin == 1){<!-- Submit Button -->
             <button type="submit" (click)="editar()" class="btn-login btn-cadastro mx-auto" id="btn-submit">
                 <i class="bi bi-floppy2-fill"></i>
                 <span>Salvar Altereções</span>
-            </button>
+            </button>}
 
         </form>
 
     </div>
 </div>
-<!-- END: Authentication Container -->
 }

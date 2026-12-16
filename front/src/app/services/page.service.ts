@@ -1,7 +1,6 @@
 import { Service, signal, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ClienteModel } from '../models/cliente.model';
-import { HomeService } from '../services/home.service'
 
 @Service()
 export class PageService {
@@ -9,7 +8,6 @@ export class PageService {
     title = signal('');
     sub = signal('');
     busca = signal('');
-    home = inject(HomeService);
 
     private _user = signal<ClienteModel | null>(this.load());
     readonly user = this._user.asReadonly();

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, FormGroup } from '@angular/forms';
-import { RouterLink, Router, ActivatedRoute } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { LoginService } from '../services/login.service';
 import { PageService } from '../services/page.service';
 import { ClienteModel } from '../models/cliente.model';
@@ -17,16 +17,17 @@ export class LoginComponent {
     private loginService = inject(LoginService);
     private page = inject(PageService);
     private router = inject(Router);
-    private route = inject(ActivatedRoute);
+
     public btnCadastro = '/cadastro';
     public btnEsqueci = '';
     public btnLogin = '';
+
+    public error = signal('');
     public data?: ClienteModel;
     public form = new FormGroup({
         formEmail: new FormControl(''),
         formPassword: new FormControl(''),
     })
-    error = signal('');
 
     constructor() {
         this.page.logout;

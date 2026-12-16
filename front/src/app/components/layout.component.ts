@@ -1,9 +1,5 @@
 import { OnDestroy, signal, computed, effect, Component, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
-import { MatBadgeModule } from '@angular/material/badge';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
 import { DatePipe, DOCUMENT } from '@angular/common';
 import { PageService } from '../services/page.service';
 import { FormControl, FormGroup, ɵInternalFormsSharedModule } from '@angular/forms';
@@ -18,14 +14,12 @@ declare global {
   selector: 'app-layout',
   styleUrl: '../../../public/assets/css/app.css',
   templateUrl: '../views/layout.html',
-  imports: [MatBadgeModule,
-    MatButtonModule,
-    MatIconModule,
-    MatMenuModule,
+  imports: [
     RouterOutlet,
     RouterLink,
     DatePipe,
-    RouterLinkActive, ɵInternalFormsSharedModule],
+    RouterLinkActive, 
+    ɵInternalFormsSharedModule],
 })
 
 export class LayoutComponent implements OnDestroy {
@@ -46,7 +40,6 @@ export class LayoutComponent implements OnDestroy {
   public userNome = computed(() => this.page.user()?.nome ?? '');
   public userEmail = computed(() => this.page.user()?.email ?? '');
 
-  public busca = signal('');
   public form = new FormGroup({
     formBusca: new FormControl(''),
   });
