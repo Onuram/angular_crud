@@ -1,0 +1,69 @@
+<!-- ==========================================
+         START: Authentication Container & Login Card
+========================================== -->
+<div class="login-wrapper full-width">
+    <!-- Glowing background shapes for modern visual appearance -->
+    <div class="login-bg-shape login-bg-shape-1"></div>
+    <div class="login-bg-shape login-bg-shape-2"></div>
+
+    <!-- Main centered login card -->
+    <div class="login-card">
+
+        <!-- Brand Identity -->
+        <a [routerLink]="[btnLogin]" class="login-brand text-decoration-none">
+            <i class="bi bi-asterisk"></i>
+            <span>Login</span>
+        </a>
+
+        <p class="login-subtitle">{{error()}}</p>
+
+        <!-- Login Form -->
+        <form [formGroup]="form" class="needs-validation" novalidate>
+
+            <!-- Email Input Group -->
+            <div class="login-form-group">
+                <label for="email" class="login-form-label">Email</label>
+                <div class="login-input-group">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input formControlName="formEmail" type="email" class="login-input"
+                        placeholder="email@provedor.com" required>
+                </div>
+            </div>
+
+            <!-- Password Input Group -->
+            <div class="login-form-group">
+                <label for="password" class="login-form-label">Senha</label>
+                <div class="login-input-group">
+                    <i class="bi bi-shield-lock input-icon"></i>
+                    <input formControlName="formPassword"  type="password" class="login-input login-input-password"
+                        placeholder="••••••••" required>
+                    <!-- <button type="button" class="password-toggle-btn" id="toggle-password" aria-label="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button> -->
+                </div>
+            </div>
+
+            <!-- Options (Remember me & Forgot Password) -->
+            <div class="login-options">
+                <!-- <a [routerLink]="[btnEsqueci]" class="forgot-password-link">Esqueci minha senha</a> -->
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" (click)="login()" class="btn-login" id="btn-submit">
+                <span>Login</span>
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <!-- Footer Link -->
+        <p class="login-footer-text">
+            Não tem uma conta? <a [routerLink]="[btnCadastro]" id="link-register">Cadastrar-se</a>
+        </p>
+
+    </div>
+</div>
+<!-- END: Authentication Container -->
+
+<!-- Custom Authentication interactions script -->
+<script src="../../../../assets/js/auth.js"></script>

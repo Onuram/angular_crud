@@ -1,0 +1,80 @@
+@if (data(); as data) {
+<!-- ==========================================
+         START: Authentication Container & Login Card
+========================================== -->
+<div class="full-width pb-5 d-flex align-content-center">
+
+    <!-- Main centered profile card -->
+    <div class="cadastro-card full-width mx-auto">
+
+        <div class="mb-5">
+            <a [routerLink]="btnBack" class="btn-delete text-decoration-none cursor-point btn-back">
+                <i class="bi bi-arrow-left-short fa-lg"></i>
+            </a>
+
+            <!-- Delete Btn -->
+            @if(data.id == page.getUser()?.id){
+            <a (click)="deletar()" class="btn-delete text-decoration-none cursor-point text-danger btn-trash">
+                <i class="bi bi-trash-fill"></i>
+            </a>}
+        </div>
+
+        <p class="login-subtitle testString text-danger">{{erro()}}</p>
+
+        <!-- Profile Form -->
+        <form [formGroup]="form" class="needs-validation" novalidate>
+
+            <!-- Name Input Group -->
+            <div class="login-form-group">
+                <label class="login-form-label">Nome</label>
+                <div class="login-input-group">
+                    <i class="bi bi-person input-icon"></i>
+                    <input formControlName="formNome" class="login-input" required>
+
+                </div>
+            </div>
+
+            <!-- Email Input Group -->
+            <div class="login-form-group">
+                <label for="email" class="login-form-label">Email</label>
+                <div class="login-input-group">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input formControlName="formEmail" type="email" class="login-input">
+                </div>
+            </div>
+
+            <!-- Telephone Input Group -->
+            <div class="login-form-group">
+                <label class="login-form-label">Telefone</label>
+                <div class="login-input-group">
+                    <i class="bi bi-telephone input-icon"></i>
+                    <input formControlName="formTelefone" class="login-input" placeholder="(99)99999-9999" type="tel"
+                        inputmode="numeric" maxlength="14" (input)="mascaraTelefone($event)" required>
+                </div>
+            </div>
+
+            @if (data.id == page.getUser()?.id){
+            <!-- Password Input Group -->
+            <div class="login-form-group">
+                <label for="password" class="login-form-label">Senha</label>
+                <div class="login-input-group">
+                    <i class="bi bi-shield-lock input-icon"></i>
+                    <input formControlName="formPassword" type="password" class="login-input login-input-password"
+                        placeholder="••••••••" required>
+                </div>
+            </div>}
+
+            <div class="login-options"></div>
+
+            <!-- Submit Button -->
+            <button type="submit" (click)="editar()" class="btn-login btn-cadastro mx-auto" id="btn-submit">
+                <i class="bi bi-floppy2-fill"></i>
+                <span>Salvar Altereções</span>
+            </button>
+
+        </form>
+
+    </div>
+</div>
+<!-- END: Authentication Container -->
+}
