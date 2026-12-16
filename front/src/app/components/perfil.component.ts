@@ -11,9 +11,9 @@ import { ValidationService } from '../services/validation.service';
 
 @Component({
   selector: 'app-badge',
-  styleUrl: '../../../../assets/css/app.css',
+  styleUrl: '../../../public/assets/css/app.css',
   templateUrl: '../views/perfil.html',
-  imports: [ReactiveFormsModule,RouterLink],
+  imports: [ReactiveFormsModule, RouterLink],
 })
 
 export class PerfilComponent {

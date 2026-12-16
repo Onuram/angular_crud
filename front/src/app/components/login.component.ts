@@ -7,7 +7,7 @@ import { ClienteModel } from '../models/cliente.model';
 
 @Component({
     selector: 'app-login',
-    styleUrl: '../../../../assets/css/app.css',
+    styleUrl: '../../../public/assets/css/app.css',
     templateUrl: '../views/login.html',
     imports: [ReactiveFormsModule, RouterLink],
 })
@@ -46,7 +46,7 @@ export class LoginComponent {
             } else {
                 this.error.set('Verifique se o email e senha estão corretos');
             }
-        });        
+        });
 
     }
 

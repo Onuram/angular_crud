@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { RouterOutlet} from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 
 declare global {
   interface Window {
@@ -10,7 +10,7 @@ declare global {
 
 @Component({
   selector: 'app-root',
-  styleUrl: '../../../assets/css/app.css',
+  styleUrl: '../../public/assets/css/app.css',
   templateUrl: './app.html',
   imports: [RouterOutlet],
 

@@ -10,4 +10,4 @@ export class CadastroService {
         return this.http.get<{ isValid: boolean }>(this.url + 'apiOpen/cadastrar/' + nome + '/' 
             + email + '/' + telefone + '/' + senha);
     }
-}
+} 

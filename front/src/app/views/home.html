@@ -1,8 +1,8 @@
-<div class="mx-auto">
+<div class="mx-auto home">
     
     @if (data() | async; as data) {
     @for (p of data.pessoa; track p.id) {
-    <a class="mb-3 perfil-card" routerLink="perfil/{{p.id}}">
+    <a class="mb-3 mx-2 no-highlight" routerLink="perfil/{{p.id}}">
         <mat-card class="mb-3 pb-3 perfil-card" appearance="outlined">
             <mat-card-header class="mb-2">
                 <mat-card-title>{{ p.nome }}</mat-card-title>

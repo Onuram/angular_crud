@@ -16,7 +16,7 @@ declare global {
 }
 @Component({
   selector: 'app-layout',
-  styleUrl: '../../../../assets/css/app.css',
+  styleUrl: '../../../public/assets/css/app.css',
   templateUrl: '../views/layout.html',
   imports: [MatBadgeModule,
     MatButtonModule,

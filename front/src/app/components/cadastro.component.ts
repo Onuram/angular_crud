@@ -8,7 +8,7 @@ import { ValidationService } from '../services/validation.service';
 
 @Component({
     selector: 'app-cadastro',
-    styleUrl: '../../../../assets/css/app.css',
+    styleUrl: '../../../public/assets/css/app.css',
     templateUrl: '../views/cadastro.html',
     imports: [ReactiveFormsModule, RouterLink],
 })

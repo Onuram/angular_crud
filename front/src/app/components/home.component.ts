@@ -9,7 +9,7 @@ import { LayoutComponent } from './layout.component';
 
 @Component({
     selector: 'app-home',
-    styleUrl: '../../../../assets/css/app.css',
+    styleUrl: '../../../public/assets/css/app.css',
     templateUrl: '../views/home.html',
     imports: [MatButtonModule, MatCardModule, AsyncPipe, RouterLink],
 })
@@ -18,16 +18,16 @@ export class HomeComponent {
     home = inject(HomeService);
     page = inject(PageService);
     layout = inject(LayoutComponent);
-    data = computed(()=>{
+    data = computed(() => {
         return this.home.buscar();
-    }); 
-  
+    });
+
     constructor() {
         this.page.title.set('Home');
         this.page.sub.set('');
         this.layout.showSearchBar(true);
     }
-    
+
 }
 
 
