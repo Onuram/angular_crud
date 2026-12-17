@@ -25,7 +25,8 @@ export const routes: Routes = [
 
     { 
         path: 'cadastro', 
-        component: CadastroComponent, 
+        component: CadastroComponent,
+        canActivate: [unlogged], 
         data: { title: 'Cadastro' } 
     },
 ];

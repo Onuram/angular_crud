@@ -120,16 +120,20 @@
   box-shadow: 0 0 0 3px rgba(169, 68, 66, 0.1);
 }
 
-/* .cadastro.ng-valid[required].ng-dirty {
-  border-color: var(--brand-forest-medium);
-  box-shadow: 0 0 0 4px var(--brand-lime-translucent);
-} */
-
 .testString {
   white-space: pre
 }
 
 .no-scroll{
   overflow: hidden;
+}
+
+.mat-button-toggle:focus:not(:focus-visible){
+  outline: none;
+  box-shadow: none;
+}
+
+.inlineBlock{
+  display: inline-block;
 }
 

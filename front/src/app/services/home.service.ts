@@ -7,6 +7,7 @@ export class HomeService {
     private url = 'http://localhost/index.php/'
     private http = inject(HttpClient);
     public busca = signal('');
+    public displayCard = signal(false);
 
     buscar(){
         if(this.busca() == ''){

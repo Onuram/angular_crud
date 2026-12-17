@@ -4,6 +4,7 @@ import { DatePipe, DOCUMENT } from '@angular/common';
 import { PageService } from '../services/page.service';
 import { FormControl, FormGroup, ɵInternalFormsSharedModule } from '@angular/forms';
 import { HomeService } from '../services/home.service';
+import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 
 declare global {
   interface Window {
@@ -18,8 +19,9 @@ declare global {
     RouterOutlet,
     RouterLink,
     DatePipe,
-    RouterLinkActive, 
-    ɵInternalFormsSharedModule],
+    RouterLinkActive,
+    ɵInternalFormsSharedModule,
+    MatButtonToggleModule],
 })
 
 export class LayoutComponent implements OnDestroy {
@@ -44,7 +46,6 @@ export class LayoutComponent implements OnDestroy {
     formBusca: new FormControl(''),
   });
 
-
   constructor() {
     effect(() =>
       this.document.body.classList.toggle(
@@ -63,6 +64,10 @@ export class LayoutComponent implements OnDestroy {
       this.home.busca.set(this.form.value.formBusca);
     else
       this.home.busca.set('');
+  }
+
+  toggleHomeDisplay(e: MatButtonToggleChange) {
+    this.home.displayCard.set(e.value);
   }
 
   ngOnDestroy() {

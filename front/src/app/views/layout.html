@@ -7,7 +7,7 @@
     <!-- Brand Logo / Identity -->
     <a [routerLink]="[btnHome]" class="sidebar-brand">
       <i class="bi bi-asterisk"></i>
-      <span>Spark Admin</span>
+      <span>Clientes</span>
     </a>
 
     <!-- Navigation Menu -->
@@ -25,22 +25,23 @@
             </a>
           </li>
 
-          <!-- <li class="sidebar-menu-item">
-            <a class="sidebar-menu-link" [routerLink]="[btnPerfil]" routerLinkActive="active" ariaCurrentWhenActive="page">
-
-              <i class="bi bi-grid-fill"></i>
-              <span>Outro</span>
-            </a>
-          </li> -->
-
-          <li class="sidebar-menu-item" [class.hidden]="!rla.isActive">
+          @if(page.title() == 'Perfil'){<li class="sidebar-menu-item" [class.hidden]="!rla.isActive">
             <a class="sidebar-menu-link disabled" [routerLink]="[btnCliente]" routerLinkActive="active"
               #rla="routerLinkActive" ariaCurrentWhenActive="page">
 
               <i class="bi bi-person-fill"></i>
               <span>Perfil</span>
             </a>
-          </li>
+          </li>}
+
+          <!-- <li class="sidebar-menu-item">
+            <a class="sidebar-menu-link" [routerLink]="[btnPerfil]" routerLinkActive="active"
+              ariaCurrentWhenActive="page">
+
+              <i class="bi bi-grid-fill"></i>
+              <span>Outro</span>
+            </a>
+          </li> -->
 
         </ul>
       </div>
@@ -133,10 +134,30 @@
 
     <!-- START: Dashboard Header Banner -->
     <div class="page-header">
-      <div>
-        <h1 class="page-title">{{page.title()}}</h1>
-        <p class="page-subtitle">{{page.sub()}}</p>
+
+      <!-- Left -->
+      <div> 
+        <div>
+          <h1 class="page-title">{{page.title()}}</h1>
+          <p class="page-subtitle">{{page.sub()}}</p>
+        </div>
+
+        @if(page.title() == 'Home') {
+        <div class="mt-3">
+          <mat-button-toggle-group aria-label="displayStyle" (change)="toggleHomeDisplay($event)"
+            [hideSingleSelectionIndicator]="true">
+            <mat-button-toggle [checked]="home.displayCard()" [value]="1">
+              <i class="fa-solid fa-bars"></i>
+            </mat-button-toggle>
+            <mat-button-toggle [checked]="!home.displayCard()" [value]="0">
+              <i class="fa-solid fa-address-card"></i>
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+        </div>
+        }
       </div>
+
+      <!-- Right -->
       <div class="btn-date-picker">
         <i class="bi bi-calendar4-event"></i>
         <span>{{date | date:'d / MM / yyyy'}}</span>
@@ -152,7 +173,7 @@
     <footer class="footer-custom">
       <div class="footer-left">
         <span class="footer-logo">
-          <i class="bi bi-asterisk"></i> Spark Admin
+          <i class="bi bi-asterisk"></i>
         </span>
         <span class="footer-separator">|</span>
         <span class="footer-copy">&copy; 2026 Made with <i class="bi bi-heart-fill text-danger footer-heart"></i> by<a
