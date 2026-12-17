@@ -125,7 +125,9 @@
 }
 
 .no-scroll{
-  overflow: hidden;
+  /* overflow: hidden; */
+  max-width: fit-content;
+  
 }
 
 .mat-button-toggle:focus:not(:focus-visible){
@@ -136,4 +138,3 @@
 .inlineBlock{
   display: inline-block;
 }
-

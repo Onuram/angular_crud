@@ -1,4 +1,4 @@
-<div class="full-width no-scroll">
+<div class="full-width">
 
   <!-- ==========================================
          START: Sidebar Component
@@ -19,7 +19,6 @@
           <li class="sidebar-menu-item">
             <a class="sidebar-menu-link" [routerLink]="[btnHome]" routerLinkActive="active" ariaCurrentWhenActive="page"
               [routerLinkActiveOptions]="{exact: true}">
-
               <i class="bi bi-grid-fill"></i>
               <span>Home</span>
             </a>
@@ -28,7 +27,6 @@
           @if(page.title() == 'Perfil'){<li class="sidebar-menu-item" [class.hidden]="!rla.isActive">
             <a class="sidebar-menu-link disabled" [routerLink]="[btnCliente]" routerLinkActive="active"
               #rla="routerLinkActive" ariaCurrentWhenActive="page">
-
               <i class="bi bi-person-fill"></i>
               <span>Perfil</span>
             </a>
@@ -166,7 +164,7 @@
     <!-- END: Dashboard Header Banner -->
 
     <!-- START: Main Layout Grid -->
-    <router-outlet></router-outlet>
+    <router-outlet class="child"></router-outlet>
     <!-- END: Main Layout Grid -->
 
     <!-- START: Footer Component -->
